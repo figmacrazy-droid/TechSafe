@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - TechSave</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Three.js for 3D Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <!-- 3D Background Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar glass-panel">
+        <div class="logo">
+            <h2 class="text-gradient" style="margin:0;">TechSave Admin</h2>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">العودة للموقع</a>
+            <a href="#" id="logout-btn" class="btn-red" style="padding: 5px 15px;">تسجيل خروج</a>
+        </div>
+    </nav>
+
+    <div class="admin-container glass-panel">
+        <h2 class="text-gradient">إعدادات أداة التحميل</h2>
+        <form id="update-tool-form">
+            <div class="form-group">
+                <label for="tool-link">رابط تحميل الأداة (مثال: رابط GitHub)</label>
+                <input type="url" id="tool-link" required>
+            </div>
+            <button type="submit" class="btn-neon">تحديث الرابط</button>
+        </form>
+    </div>
+
+    <div class="admin-container glass-panel">
+        <h2 class="text-gradient">إضافة قاعدة بيانات جديدة</h2>
+        <form id="add-db-form">
+            <div class="form-group">
+                <label for="db-title">اسم قاعدة البيانات</label>
+                <input type="text" id="db-title" required placeholder="مثال: قاعدة بيانات الثغرات المكتشفة لشهر مايو">
+            </div>
+            <div class="form-group">
+                <label for="db-version">رقم الإصدار / الوصف</label>
+                <input type="text" id="db-version" required placeholder="مثال: v1.2.0">
+            </div>
+            <div class="form-group">
+                <label for="db-file">ملف قاعدة البيانات (.db)</label>
+                <input type="file" id="db-file" accept=".db" required style="padding: 10px; background: rgba(0,0,0,0.5);">
+            </div>
+            <button type="submit" class="btn-neon">إضافة القاعدة</button>
+        </form>
+    </div>
+
+    <div class="admin-container glass-panel">
+        <h2 class="text-gradient">إدارة قواعد البيانات الحالية</h2>
+        <div id="admin-db-list" style="margin-top: 20px;">
+            <!-- Admin database list populated by admin.js -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/three-bg.js"></script>
+</body>
+</html>
